@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- 界面全部由 Compose 绘制，这里只负责窗口背景与系统栏。
+         DeviceDefault.DayNight 需要 API 29，本项目 minSdk 28，
+         因此用 Light 主题打底 + values-night 覆盖，效果等价且不触发 NewApi。 -->
+    <style name="Theme.MyApplication" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:windowBackground">@color/window_background</item>
+        <!-- 关掉系统 ActionBar：否则状态栏下会多出一行应用名 -->
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowActionBar">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+        <item name="android:windowLayoutInDisplayCutoutMode" tools:targetApi="28">shortEdges</item>
+    </style>
+</resources>
